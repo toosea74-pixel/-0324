@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>푹자고 싶을 때 2 · 섭취 경험 조사 결과</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #F4F6FA;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px 60px;
+  }
+
+  .nd-article {
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .nd-header {
+    background: #0D1B3E;
+    padding: 32px 36px 28px;
+    border-radius: 16px 16px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .nd-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .nd-logo { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 0.12em; margin-bottom: 14px; font-weight: 500; }
+  .nd-category { display: inline-block; font-size: 11px; color: #C9A84C; border: 0.5px solid rgba(201,168,76,0.5); padding: 3px 12px; border-radius: 20px; margin-bottom: 16px; letter-spacing: 0.08em; }
+  .nd-headline { font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 600; color: #fff; line-height: 1.5; margin: 0 0 10px; }
+  .nd-headline em { color: #C9A84C; font-style: normal; }
+  .nd-subhead { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  .nd-body {
+    background: #fff;
+    border: 0.5px solid #E0E4EE;
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+    padding: 32px 36px;
+  }
+
+  .nd-lead { font-size: 14px; line-height: 1.9; color: #1a1a1a; margin: 0 0 28px; padding-bottom: 28px; border-bottom: 0.5px solid #E8ECF5; }
+  .nd-lead strong { color: #1A2F5A; font-weight: 500; }
+
+  .section-title { font-size: 12px; font-weight: 500; color: #1A2F5A; letter-spacing: 0.07em; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+  .section-title::after { content: ''; flex: 1; height: 0.5px; background: #E8ECF5; }
+  .section-sub { font-size: 11px; color: #888; margin: 0 0 14px; }
+
+  .stacked-bar-wrap { margin: 0 0 6px; }
+  .stacked-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .stacked-label { font-size: 12px; color: #888; width: 52px; flex-shrink: 0; text-align: right; }
+  .stacked-track { flex: 1; height: 28px; display: flex; border-radius: 4px; overflow: hidden; }
+  .seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; }
+  .seg.pos { background: #0D1B3E; color: #fff; }
+  .seg.neu { background: #7A9CC6; color: #fff; }
+  .seg.neg { background: #B0BDD6; color: #0D1B3E; }
+
+  .seg-label-row { display: flex; gap: 12px; padding-left: 62px; margin-bottom: 24px; }
+  .seg-dot { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #888; }
+  .seg-dot::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+  .seg-dot.pos::before { background: #0D1B3E; }
+  .seg-dot.neu::before { background: #7A9CC6; }
+  .seg-dot.neg::before { background: #B0BDD6; }
+
+  .insight-box { background: #FBF5E6; border-left: 3px solid #C9A84C; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 0 0 28px; }
+  .insight-text { font-size: 13px; line-height: 1.8; color: #1a1a1a; }
+  .insight-text em { color: #8B6A20; font-style: normal; font-weight: 500; }
+
+  .divider { border: none; border-top: 0.5px solid #E8ECF5; margin: 28px 0; }
+
+  .patient-wrap { background: #FBF5E6; border: 0.5px solid rgba(201,168,76,0.35); border-radius: 12px; padding: 22px 22px 18px; margin: 0 0 28px; }
+  .patient-intro { font-size: 13px; line-height: 1.8; color: #1a1a1a; margin: 0 0 18px; }
+  .patient-intro em { color: #8B6A20; font-weight: 500; font-style: normal; }
+
+  .patient-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 6px; }
+  .patient-card { background: #fff; border: 0.5px solid rgba(201,168,76,0.3); border-radius: 10px; padding: 16px; }
+  .patient-card-title { font-size: 12px; font-weight: 500; color: #8B6A20; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 0.5px solid rgba(201,168,76,0.2); }
+
+  .pat-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .pat-row-label { font-size: 11px; color: #888; width: 36px; flex-shrink: 0; text-align: right; }
+  .pat-track { flex: 1; height: 24px; background: rgba(201,168,76,0.12); border-radius: 3px; overflow: hidden; }
+  .pat-fill { height: 100%; background: #C9A84C; border-radius: 3px; display: flex; align-items: center; padding-left: 8px; }
+  .pat-fill.dark { background: #A8843A; }
+  .pat-pct { font-size: 11px; font-weight: 500; color: #fff; }
+  .patient-note { font-size: 11px; color: #8B6A20; margin: 12px 0 0; line-height: 1.7; }
+
+  .philosophy-section { background: #0D1B3E; border-radius: 12px; padding: 26px 26px 22px; margin: 8px 0 28px; }
+  .philosophy-title { font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 600; color: #C9A84C; margin: 0 0 12px; line-height: 1.5; }
+  .philosophy-body { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.9; margin: 0 0 20px; }
+
+  .habit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .habit-card { background: rgba(255,255,255,0.07); border: 0.5px solid rgba(201,168,76,0.25); border-radius: 8px; padding: 14px 12px; text-align: center; }
+  .habit-name { font-size: 12px; font-weight: 500; color: #fff; display: block; margin-bottom: 5px; }
+  .habit-desc { font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  .nd-body-text { font-size: 14px; line-height: 1.9; color: #1a1a1a; margin: 0 0 24px; }
+  .nd-body-text strong { color: #1A2F5A; font-weight: 500; }
+
+  .cta-area { background: #0D1B3E; border-radius: 10px; padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 8px; }
+  .cta-text { font-family: 'Noto Serif KR', serif; font-size: 14px; color: rgba(255,255,255,0.9); line-height: 1.65; }
+  .cta-text em { color: #C9A84C; font-style: normal; }
+  .cta-btn { flex-shrink: 0; background: #C9A84C; color: #0D1B3E; border: none; padding: 11px 22px; border-radius: 20px; font-size: 13px; font-weight: 500; font-family: 'Noto Sans KR', sans-serif; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
+  .cta-btn:hover { background: #B8963E; }
+
+  .footnote { font-size: 11px; color: #999; margin-top: 20px; padding-top: 14px; border-top: 0.5px solid #E8ECF5; line-height: 1.8; }
+
+  @media (max-width: 480px) {
+    .nd-header { padding: 24px 20px 22px; }
+    .nd-body { padding: 24px 20px; }
+    .nd-headline { font-size: 20px; }
+    .patient-grid { grid-template-columns: 1fr; }
+    .habit-grid { grid-template-columns: repeat(3, 1fr); }
+    .cta-area { flex-direction: column; align-items: flex-start; }
+    .seg-label-row { padding-left: 0; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="nd-article">
+  <div class="nd-header">
+    <div class="nd-logo">자연드림 · 유기농치유연구재단</div>
+    <div class="nd-category">자연드림 치유식품 섭취 경험 조사</div>
+    <h1 class="nd-headline">"마실수록 달라졌어요"<br><em>241명이 직접 경험한 수면의 변화</em></h1>
+    <p class="nd-subhead">푹자고 싶을 때 2 &nbsp;·&nbsp; 2026년 3월 조사 결과</p>
+  </div>
+
+  <div class="nd-body">
+    <p class="nd-lead">
+      잠들기 힘들고, 자도 개운하지 않은 밤. 자연드림 유기농치유연구재단이 <strong>자연드림 치유식품 '푹자고 싶을 때 2'</strong>를 섭취한 241명의 경험을 3주간 조사했습니다. 일반 소비자 211명과, 냉온욕·운동·식단 관리 등 <strong>생활치유 프로그램을 병행 중인 요양원 입소자 30명</strong>으로 나누어 조사했습니다.
+    </p>
+
+    <div class="section-title">일반 소비자 211명 — 입면 개선</div>
+    <div class="section-sub">섭취 횟수별 응답 분포</div>
+    <div class="stacked-bar-wrap">
+      <div class="stacked-row">
+        <div class="stacked-label">2회</div>
+        <div class="stacked-track">
+          <div class="seg pos" style="width:35%">35%</div>
+          <div class="seg neu" style="width:63%">63%</div>
+          <div class="seg neg" style="width:2%"></div>
+        </div>
+      </div>
+      <div class="stacked-row">
+        <div class="stacked-label">3회</div>
+        <div class="stacked-track">
+          <div class="seg pos" style="width:32%">32%</div>
+          <div class="seg neu" style="width:63%">63%</div>
+          <div class="seg neg" style="width:5%">5%</div>
+        </div>
+      </div>
+      <div class="stacked-row">
+        <div class="stacked-label">4회</div>
+        <div class="stacked-track">
+          <div class="seg pos" style="width:73%">73%</div>
+          <div class="seg neu" style="width:20%">20%</div>
+          <div class="seg neg" style="width:7%">7%</div>
+        </div>
+      </div>
+    </div>
+    <div class="seg-label-row">
+      <span class="seg-dot pos">개선됨</span>
+      <span class="seg-dot neu">평소와 비슷</span>
+      <span class="seg-dot neg">효과 적음</span>
+    </div>
+
+    <div class="section-title">일반 소비자 211명 — 수면 유지 개선</div>
+    <div class="section-sub">섭취 횟수별 응답 분포</div>
+    <div class="stacked-bar-wrap">
+      <div class="stacked-row">
+        <div class="stacked-label">2회</div>
+        <div class="stacked-track">
+          <div class="seg pos" style="width:40%">40%</div>
+          <div class="seg neu" style="width:57%">57%</div>
+          <div class="seg neg" style="width:3%"></div>
+        </div>
+      </div>
+      <div class="stacked-row">
+        <div class="stacked-label">3회</div>
+        <div class="stacked-track">
+          <div class="seg pos" style="width:45%">45%</div>
+          <div class="seg neu" style="width:49%">49%</div>
+          <div class="seg neg" style="width:6%">6%</div>
+        </div>
+      </div>
+      <div class="stacked-row">
+        <div class="stacked-label">4회</div>
+        <div class="stacked-track">
+          <div class="seg pos" style="width:60%">60%</div>
+          <div class="seg neu" style="width:33%">33%</div>
+          <div class="seg neg" style="width:7%">7%</div>
+        </div>
+      </div>
+    </div>
+    <div class="seg-label-row">
+      <span class="seg-dot pos">개선됨</span>
+      <span class="seg-dot neu">평소와 비슷</span>
+      <span class="seg-dot neg">효과 적음</span>
+    </div>
+
+    <div class="insight-box">
+      <p class="insight-text">
+        4회 섭취 시점에서 입면 개선 <em>73%</em>, 수면 유지 개선 <em>60%</em>로 두 항목 모두 크게 올랐습니다. 2회 시점과 비교하면 입면 개선 응답이 2배 이상으로 높아졌습니다. 자연 원료 특유의 <em>누적 방식</em>이 수치에 그대로 나타납니다.
+      </p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="patient-wrap">
+      <p class="patient-intro">
+        이번 조사에는 수면 어려움이 더 깊은 그룹도 포함됐습니다. 치료 과정에서 불안과 불면을 경험하는 <em>요양원 입소자 30명</em>입니다. 생활치유 프로그램(냉온욕·운동·식단 관리)을 병행하며 3회, 7회로 나누어 조사했습니다.
+      </p>
+      <div class="patient-grid">
+        <div class="patient-card">
+          <div class="patient-card-title">입면 개선 응답률</div>
+          <div class="pat-row">
+            <div class="pat-row-label">3회</div>
+            <div class="pat-track">
+              <div class="pat-fill" style="width:50%"><span class="pat-pct">50%</span></div>
+            </div>
+          </div>
+          <div class="pat-row">
+            <div class="pat-row-label">7회</div>
+            <div class="pat-track">
+              <div class="pat-fill dark" style="width:74%"><span class="pat-pct">74%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="patient-card">
+          <div class="patient-card-title">수면 유지 개선 응답률</div>
+          <div class="pat-row">
+            <div class="pat-row-label">3회</div>
+            <div class="pat-track">
+              <div class="pat-fill" style="width:50%"><span class="pat-pct">50%</span></div>
+            </div>
+          </div>
+          <div class="pat-row">
+            <div class="pat-row-label">7회</div>
+            <div class="pat-track">
+              <div class="pat-fill dark" style="width:65%"><span class="pat-pct">65%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="patient-note">※ 수면 어려움이 더 깊었던 그룹임에도, 섭취 횟수가 쌓일수록 응답률이 뚜렷하게 높아졌습니다.</p>
+    </div>
+
+    <div class="philosophy-section">
+      <div class="philosophy-title">자연드림은 식품 하나만으로 답을 찾지 않습니다</div>
+      <p class="philosophy-body">
+        냉온욕, 규칙적인 운동, 식단 관리 등 생활 전반의 변화가 함께할 때 몸이 더 잘 반응한다고 믿습니다. '푹자고 싶을 때 2'는 그 변화의 한 부분입니다. 좋은 식품과 바른 습관이 만나는 곳, 그것이 자연드림이 추구하는 치유의 방향입니다.
+      </p>
+      <div class="habit-grid">
+        <div class="habit-card">
+          <span class="habit-name">냉온욕</span>
+          <span class="habit-desc">혈액순환과<br>자율신경 조절</span>
+        </div>
+        <div class="habit-card">
+          <span class="habit-name">규칙적 운동</span>
+          <span class="habit-desc">수면 리듬을<br>바로잡는 습관</span>
+        </div>
+        <div class="habit-card">
+          <span class="habit-name">식단 관리</span>
+          <span class="habit-desc">몸의 균형을<br>되찾는 시작</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="nd-body-text">
+      '푹자고 싶을 때 2'는 <strong>화학 첨가물 없이 자연 원료만으로 구성</strong>된 식품입니다. 자극 없이 꾸준히 일상에서 섭취할 수 있도록 설계했습니다.
+    </p>
+
+    <div class="cta-area">
+      <div class="cta-text">잠이 달라지면 하루가 달라집니다.<br><em>오늘 밤부터 직접 경험해 보세요.</em></div>
+      <a href="#" class="cta-btn">제품 보러 가기</a>
+    </div>
+
+    <p class="footnote">
+      ※ 본 조사는 2026년 3월 9일~23일, 일반 소비자 211명 및 생활치유 프로그램 병행 요양원 입소자 30명 대상 자체 설문조사 결과입니다.<br>
+      ※ 두 그룹은 섭취 환경과 생활 조건이 다르며, 직접 비교를 위한 통제 실험이 아닙니다.<br>
+      ※ 본 내용은 소비자의 주관적 경험을 집계한 것으로, 질병의 예방·치료 효능과 무관합니다.
+    </p>
+  </div>
+</div>
+</body>
+</html>
